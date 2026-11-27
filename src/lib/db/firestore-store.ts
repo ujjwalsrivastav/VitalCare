@@ -96,6 +96,18 @@ export class FirestoreStore implements DurableStore {
   }
 }
 
+export function parseServiceAccountJson(raw: string): Record<string, string> {
+  let trimmed = raw.trim();
+  if ((trimmed.startsWith("'") && trimmed.endsWith("'")) || (trimmed.startsWith('"') && trimmed.endsWith('"'))) {
+    trimmed = trimmed.slice(1, -1).trim();
+  }
+  const parsed = JSON.parse(trimmed) as Record<string, string>;
+  if (typeof parsed.private_key === 'string') {
+    parsed.private_key = parsed.private_key.replace(/\\n/g, '\n');
+  }
+  return parsed;
+}
+
 export async function productionStore(): Promise<DurableStore> {
   try {
     const { cert, getApps, initializeApp, applicationDefault } = await import('firebase-admin/app');
@@ -105,12 +117,13 @@ export async function productionStore(): Promise<DurableStore> {
       throw new StorageError('Persistent storage is not configured. Set FIREBASE_SERVICE_ACCOUNT_JSON on the server.', 'STORAGE_CONFIGURATION_ERROR');
     }
     const app = getApps().find((app) => app.name === 'VitalCare-storage') || initializeApp({
-      credential: credentials ? cert(JSON.parse(credentials)) : applicationDefault(),
+      credential: credentials ? cert(parseServiceAccountJson(credentials)) : applicationDefault(),
       projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
     }, 'VitalCare-storage');
     return new FirestoreStore(getFirestore(app));
   } catch (error) {
     if (error instanceof StorageError) throw error;
+    console.error('Firestore initialization failed:', error instanceof Error ? error.message : error);
     throw new StorageError('Persistent storage could not be initialized. Check the server Firebase credentials.', 'STORAGE_CONFIGURATION_ERROR');
   }
 }
