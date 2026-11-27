@@ -1,4 +1,4 @@
-# Code Quality Guidelines — CuraCircle AI
+# Code Quality Guidelines — VitalCare AI
 
 ## 1. Directory Structure & Architecture
 We maintain strict segregation of components, domain models, business logic services, typings, database persistence, and automated tests:

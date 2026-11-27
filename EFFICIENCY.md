@@ -1,4 +1,4 @@
-# Efficiency & Performance — CuraCircle AI
+# Efficiency & Performance — VitalCare AI
 
 ## 1. Backend SHA-256 LRU Caching for GenAI
 *   **Challenge:** Repeated GenAI requests for identical medication lists or identical prescription slips degrade response times and increase Gemini 3.5 Flash API quotas.

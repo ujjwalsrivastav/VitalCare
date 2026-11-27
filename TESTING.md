@@ -1,4 +1,4 @@
-# Testing CuraCircle
+# Testing VitalCare
 
 Use Node.js 24.12+ within the 24.x release line and `npm ci`.
 

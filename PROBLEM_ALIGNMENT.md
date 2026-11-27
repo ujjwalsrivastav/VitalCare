@@ -1,4 +1,4 @@
-# Problem Statement Alignment — CuraCircle AI
+# Problem Statement Alignment — VitalCare AI
 
 ## 1. Problem Definition
 Elderly individuals managing multiple chronic conditions struggle with complex medication routines, missed doses, and doctor consultations. At the same time, family members and caretakers need real-time, non-intrusive visibility into adherence while keeping the senior empowered and at the center of their own care decisions.
@@ -7,7 +7,7 @@ Elderly individuals managing multiple chronic conditions struggle with complex m
 
 ## 2. Feature-to-Requirement Mapping Matrix
 
-| Problem Statement Requirement | CuraCircle AI Implementation | Source Location |
+| Problem Statement Requirement | VitalCare AI Implementation | Source Location |
 | :--- | :--- | :--- |
 | **Shared Ecosystem** | Multi-role Care Circle connecting Elder, Primary Caregiver, Family Guardians, and Clinician. | [src/lib/types/index.ts](file:///c:/Catalyst%20Promptwar/src/lib/types/index.ts) |
 | **Passcode-Based Access** | 10-round salted bcrypt hashed PINs for Elder (`1122`), Caregiver (`4321`), and Family (`5678`) with sliding-window rate limiting. | [src/lib/services/auth.service.ts](file:///c:/Catalyst%20Promptwar/src/lib/services/auth.service.ts)<br>[PasscodeModal.tsx](file:///c:/Catalyst%20Promptwar/src/components/PasscodeModal.tsx) |

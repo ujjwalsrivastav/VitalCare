@@ -2,7 +2,7 @@
 
 ## Security Objectives
 
-CuraCircle AI manages sensitive health information for elderly individuals and their families. To guarantee compliance and security, the system enforces multi-layered defense-in-depth principles:
+VitalCare AI manages sensitive health information for elderly individuals and their families. To guarantee compliance and security, the system enforces multi-layered defense-in-depth principles:
 
 ---
 

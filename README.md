@@ -1,4 +1,4 @@
-# CuraCircle AI
+# VitalCare AI
 
 Medication management with Firebase Google sign-in, family care circles, Gemini prescription scheduling, email alerts and in-app notifications. The existing dashboard layout and styles are retained.
 

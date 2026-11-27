@@ -2,7 +2,7 @@
 
 ## Accessibility Mission
 
-Elderly individuals frequently experience age-related physical and sensory changes, including decreased visual acuity, loss of high-frequency hearing, motor tremors, and reduced working memory. CuraCircle AI was engineered from the ground up to achieve **WCAG 2.1 AAA** compliance.
+Elderly individuals frequently experience age-related physical and sensory changes, including decreased visual acuity, loss of high-frequency hearing, motor tremors, and reduced working memory. VitalCare AI was engineered from the ground up to achieve **WCAG 2.1 AAA** compliance.
 
 ---
 
@@ -11,7 +11,7 @@ Elderly individuals frequently experience age-related physical and sensory chang
 * **Scalable Typography:** The platform includes an interactive text scaler (100% to 150%) that enlarges body and heading text dynamically across the viewport. Minimum body font in Elder Mode starts at 18px ($1.125$rem) with comfortable line height ($1.6$).
 * **Touch Target Sizing:**
   * WCAG 2.1 AA requires minimum touch targets of $44 \times 44$px.
-  * CuraCircle AI Elder Mode enforces a minimum of **$64 \times 64$px** (and up to $72 \times 300$px for primary buttons such as "I Took This Medicine"). This guarantees effortless interaction for seniors with Parkinson's, tremors, or arthritis.
+  * VitalCare AI Elder Mode enforces a minimum of **$64 \times 64$px** (and up to $72 \times 300$px for primary buttons such as "I Took This Medicine"). This guarantees effortless interaction for seniors with Parkinson's, tremors, or arthritis.
 * **Dual-Encoding (Never Color Alone):** Every dose status pairs an accessible color with a distinct SVG icon and an explicit text label (e.g., Green + Checkmark + "Taken"; Amber + Clock + "Due"; Red + Triangle + "Overdue"). Colorblind individuals can discern state instantly.
 
 ---

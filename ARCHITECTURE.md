@@ -2,7 +2,7 @@
 
 ## Overview
 
-CuraCircle AI is architected as an interconnected, accessible healthcare platform designed to solve the challenges of geriatric medication compliance, clinical coordination, and proactive family guardian oversight.
+VitalCare AI is architected as an interconnected, accessible healthcare platform designed to solve the challenges of geriatric medication compliance, clinical coordination, and proactive family guardian oversight.
 
 ```
 +-----------------------------------------------------------------------------------+

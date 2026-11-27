@@ -1,7 +1,7 @@
-# 🤖 Generative AI Integration — CuraCircle AI
+# 🤖 Generative AI Integration — VitalCare AI
 
-> **Project:** CuraCircle AI — Elderly Care & Medication Management Platform
-> **Repository:** [CuraCircle AI](.)
+> **Project:** VitalCare AI — Elderly Care & Medication Management Platform
+> **Repository:** [VitalCare AI](.)
 > **Model Target:** `gemini-3.5-flash` strictly via Google GenAI SDK (`@google/genai`)
 > **Author:** Vinay S Bhadane (MET Bhujbal Knowledge City, Nashik)
 
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-CuraCircle AI is a smart, interconnected healthcare management platform built to empower elderly individuals, caregivers, and family members. Generative AI is not a superficial chatbot bolt-on — it is deeply integrated into the clinical intelligence, accessibility, and safety fabric of the platform.
+VitalCare AI is a smart, interconnected healthcare management platform built to empower elderly individuals, caregivers, and family members. Generative AI is not a superficial chatbot bolt-on — it is deeply integrated into the clinical intelligence, accessibility, and safety fabric of the platform.
 
 Google Gemini (`gemini-3.5-flash`) powers four core intelligence features:
 

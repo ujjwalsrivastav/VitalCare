@@ -1,4 +1,4 @@
-name: Verify CuraCircle
+name: Verify VitalCare
 on:
   push:
     branches: [main]
