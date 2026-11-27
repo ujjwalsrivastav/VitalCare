@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-scale: 1;
+}
+
+/* Accessibility Focus Rings */
+*:focus-visible {
+  outline: 3px solid #0284c7 !important;
+  outline-offset: 3px !important;
+}
+
+/* High Contrast Modes */
+.high-contrast-dark {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.high-contrast-dark .bg-white,
+.high-contrast-dark .bg-slate-50,
+.high-contrast-dark .bg-slate-100 {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+  border-color: #38bdf8 !important;
+}
+
+.high-contrast-gold {
+  background-color: #000000 !important;
+  color: #facc15 !important;
+}
+
+.high-contrast-gold button,
+.high-contrast-gold a {
+  border-color: #facc15 !important;
+  color: #facc15 !important;
+}
+
+/* Elder Touch Target Enforcements */
+.touch-elder {
+  min-height: 64px;
+  min-width: 64px;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Glassmorphic UI Design System */
+.glass-bg {
+  background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
+              radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14), transparent 45%),
+              radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.12), transparent 50%),
+              linear-gradient(135deg, #f0f9ff 0%, #f8fafc 50%, #ecfeff 100%);
+  background-attachment: fixed;
+}
+
+.dark .glass-bg {
+  background: radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.2), transparent 45%),
+              radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.15), transparent 45%),
+              radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.18), transparent 50%),
+              linear-gradient(135deg, #020617 0%, #0f172a 50%, #082f49 100%);
+  background-attachment: fixed;
+}
+
+.glass-panel {
+  @apply bg-white/65 dark:bg-slate-900/65 backdrop-blur-xl border border-white/40 dark:border-slate-700/50 shadow-[0_8px_32px_0_rgba(15,23,42,0.08)];
+}
+
+.glass-card {
+  @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-lg border border-white/50 dark:border-slate-700/50 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.07)] transition-all duration-200;
+}
+
+.glass-card:hover {
+  @apply bg-white/80 dark:bg-slate-900/75 shadow-[0_8px_30px_-4px_rgba(2,132,199,0.14)];
+}
+
+.glass-modal {
+  @apply bg-white/80 dark:bg-slate-900/85 backdrop-blur-2xl border border-white/60 dark:border-slate-700/60 shadow-[0_24px_64px_-12px_rgba(15,23,42,0.25)];
+}
+
+.glass-nav {
+  @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-white/40 dark:border-slate-800/60 shadow-sm;
+}

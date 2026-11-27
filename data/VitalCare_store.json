@@ -1,0 +1,432 @@
+{
+  "notifications": [
+    {
+      "id": "notification_01a1986b-8a65-4d23-a914-9a1e9483d2fa",
+      "profileId": "circle_fe11e0db-b4cb-4fd3-b54e-2701b1e70e30",
+      "memberId": "member_58f4972b-a2f2-4828-b2d1-7a185453159b",
+      "title": "You joined Ujjwal’s care circle",
+      "message": "Hello Ujjwal, You joined Ujjwal’s care circle. Sign in with Google using this email address to view notifications and add or modify the patient’s schedule.",
+      "createdAt": "2026-11-26T15:50:10.722Z"
+    }
+  ],
+  "prescriptionDrafts": [],
+  "profiles": [
+    {
+      "id": "profile_eleanor_vance_01",
+      "elderName": "Eleanor Vance",
+      "elderAge": 78,
+      "elderPhoto": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+      "primaryCondition": "Hypertension & Type 2 Diabetes",
+      "allergies": [
+        "Penicillin",
+        "Sulfa Drugs"
+      ],
+      "bloodType": "O+",
+      "emergencyContact": {
+        "name": "Sarah Vance",
+        "relationship": "Daughter (Primary Guardian)",
+        "phone": "+1 (555) 234-5678",
+        "email": "vinaybhadane06@gmail.com"
+      },
+      "elderPasscodeHash": "$2a$10$FKZG61T5QwUgjT5OJWsk7e1FAv4DnImpcubAUQNQlQwzzzQIOuYh6",
+      "caregiverPasscodeHash": "$2a$10$FKZG61T5QwUgjT5OJWsk7eUnRt4Tb6w2G6x3Gmsz7bC5gTM2eKyJ2",
+      "familyPasscodeHash": "$2a$10$FKZG61T5QwUgjT5OJWsk7eBzUxISZ.13fS77YhOcwr2G/aiJDM1jO",
+      "createdAt": "2026-11-26T15:40:30.057Z",
+      "updatedAt": "2026-11-26T15:40:30.057Z"
+    },
+    {
+      "id": "circle_fe11e0db-b4cb-4fd3-b54e-2701b1e70e30",
+      "ownerUid": "R7XpZRDG5PVJeOFpNy4hKJfrUtB3",
+      "isDemo": false,
+      "onboardingCompleted": true,
+      "timezone": "Asia/Calcutta",
+      "elderName": "Ujjwal",
+      "elderAge": 23,
+      "primaryCondition": "",
+      "allergies": [],
+      "emergencyContact": {
+        "name": "Ujjwal",
+        "email": "test@gmail.com",
+        "phone": "",
+        "relationship": "Family member"
+      },
+      "elderPasscodeHash": "",
+      "caregiverPasscodeHash": "",
+      "familyPasscodeHash": "",
+      "createdAt": "2026-11-26T15:50:10.720Z",
+      "updatedAt": "2026-11-26T15:50:10.720Z"
+    }
+  ],
+  "members": [
+    {
+      "id": "member_eleanor",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "Eleanor Vance",
+      "role": "ELDER",
+      "email": "eleanor.vance@VitalCare.health",
+      "phone": "+1 (555) 234-5670",
+      "permissions": {
+        "canEditMeds": false,
+        "canLogAdherence": true,
+        "canManageAppointments": false,
+        "receiveMissedAlerts": true,
+        "receiveUpcomingAlerts": true
+      }
+    },
+    {
+      "id": "member_nurse_david",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "David Miller, RN",
+      "role": "PRIMARY_CAREGIVER",
+      "email": "nurse.david@VitalCare.health",
+      "phone": "+1 (555) 876-5432",
+      "permissions": {
+        "canEditMeds": true,
+        "canLogAdherence": true,
+        "canManageAppointments": true,
+        "receiveMissedAlerts": true,
+        "receiveUpcomingAlerts": true
+      }
+    },
+    {
+      "id": "member_sarah",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "Sarah Vance",
+      "role": "FAMILY_MEMBER",
+      "email": "vinaybhadane06@gmail.com",
+      "phone": "+1 (555) 234-5678",
+      "permissions": {
+        "canEditMeds": true,
+        "canLogAdherence": true,
+        "canManageAppointments": true,
+        "receiveMissedAlerts": true,
+        "receiveUpcomingAlerts": true
+      }
+    },
+    {
+      "id": "member_marcus",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "Marcus Vance",
+      "role": "FAMILY_MEMBER",
+      "email": "marcus.vance@VitalCare.health",
+      "phone": "+1 (555) 345-6789",
+      "permissions": {
+        "canEditMeds": false,
+        "canLogAdherence": false,
+        "canManageAppointments": false,
+        "receiveMissedAlerts": true,
+        "receiveUpcomingAlerts": false
+      }
+    },
+    {
+      "id": "member_dr_reed",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "Dr. Evelyn Reed, MD",
+      "role": "CLINICIAN",
+      "email": "dr.reed@stjudemedical.org",
+      "phone": "+1 (555) 998-1122",
+      "permissions": {
+        "canEditMeds": true,
+        "canLogAdherence": false,
+        "canManageAppointments": true,
+        "receiveMissedAlerts": true,
+        "receiveUpcomingAlerts": false
+      }
+    },
+    {
+      "id": "member_335dea56-e5b5-4bc7-ae03-0ccbac8ed3ea",
+      "profileId": "circle_fe11e0db-b4cb-4fd3-b54e-2701b1e70e30",
+      "firebaseUid": "R7XpZRDG5PVJeOFpNy4hKJfrUtB3",
+      "name": "Ujjwal",
+      "email": "ujjwalsrivastava2102@gmail.com",
+      "role": "ELDER",
+      "permissions": {
+        "canEditMeds": true,
+        "canLogAdherence": true,
+        "canManageAppointments": true,
+        "receiveMissedAlerts": true,
+        "receiveUpcomingAlerts": true
+      }
+    },
+    {
+      "name": "Ujjwal",
+      "email": "test@gmail.com",
+      "phone": "",
+      "role": "FAMILY_MEMBER",
+      "id": "member_58f4972b-a2f2-4828-b2d1-7a185453159b",
+      "profileId": "circle_fe11e0db-b4cb-4fd3-b54e-2701b1e70e30",
+      "permissions": {
+        "canEditMeds": true,
+        "canLogAdherence": true,
+        "canManageAppointments": true,
+        "receiveMissedAlerts": true,
+        "receiveUpcomingAlerts": true
+      }
+    }
+  ],
+  "medications": [
+    {
+      "id": "med_lisinopril",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "Lisinopril",
+      "genericName": "Lisinopril ACE Inhibitor",
+      "dosage": "10 mg",
+      "form": "TABLET",
+      "color": "#f87171",
+      "shape": "Round, debossed \"L 10\"",
+      "instructions": "Take 1 tablet every morning with a full glass of water. Maintain consistent fluid intake.",
+      "purpose": "High Blood Pressure (Hypertension) management and kidney protection.",
+      "foodRequirement": "NO_RESTRICTION",
+      "frequency": "DAILY",
+      "scheduledTimes": [
+        "08:00"
+      ],
+      "active": true,
+      "pillCountCurrent": 24,
+      "pillCountRefillThreshold": 7,
+      "prescribedBy": "Dr. Evelyn Reed, MD",
+      "startDate": "2026-01-15",
+      "createdAt": "2026-11-26T15:40:30.057Z",
+      "updatedAt": "2026-11-26T15:40:30.057Z"
+    },
+    {
+      "id": "med_metformin",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "Metformin HCl",
+      "genericName": "Metformin Extended Release",
+      "dosage": "500 mg",
+      "form": "TABLET",
+      "color": "#ffffff",
+      "shape": "Oval, scored \"M 500\"",
+      "instructions": "Take 1 tablet twice daily with meals (breakfast & dinner) to reduce stomach discomfort.",
+      "purpose": "Blood sugar control for Type 2 Diabetes.",
+      "foodRequirement": "WITH_FOOD",
+      "frequency": "TWICE_DAILY",
+      "scheduledTimes": [
+        "08:00",
+        "20:00"
+      ],
+      "active": true,
+      "pillCountCurrent": 42,
+      "pillCountRefillThreshold": 10,
+      "prescribedBy": "Dr. Evelyn Reed, MD",
+      "startDate": "2026-02-01",
+      "createdAt": "2026-11-26T15:40:30.057Z",
+      "updatedAt": "2026-11-26T15:40:30.057Z"
+    },
+    {
+      "id": "med_atorvastatin",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "Atorvastatin",
+      "genericName": "Atorvastatin Calcium",
+      "dosage": "20 mg",
+      "form": "TABLET",
+      "color": "#38bdf8",
+      "shape": "Oval film-coated \"A 20\"",
+      "instructions": "Take 1 tablet at bedtime. Avoid drinking grapefruit juice while taking this medication.",
+      "purpose": "Cholesterol lowering and cardiovascular arterial protection.",
+      "foodRequirement": "NO_RESTRICTION",
+      "frequency": "DAILY",
+      "scheduledTimes": [
+        "21:00"
+      ],
+      "active": true,
+      "pillCountCurrent": 18,
+      "pillCountRefillThreshold": 7,
+      "prescribedBy": "Dr. Evelyn Reed, MD",
+      "startDate": "2026-01-20",
+      "createdAt": "2026-11-26T15:40:30.057Z",
+      "updatedAt": "2026-11-26T15:40:30.057Z"
+    },
+    {
+      "id": "med_vit_d3",
+      "profileId": "profile_eleanor_vance_01",
+      "name": "Vitamin D3 (Cholecalciferol)",
+      "genericName": "Vitamin D3 Softgel",
+      "dosage": "1000 IU",
+      "form": "CAPSULE",
+      "color": "#fbbf24",
+      "shape": "Clear amber droplet softgel",
+      "instructions": "Take 1 softgel daily at lunchtime with food containing healthy fats.",
+      "purpose": "Bone density support & immune health for osteopenia.",
+      "foodRequirement": "WITH_FOOD",
+      "frequency": "DAILY",
+      "scheduledTimes": [
+        "13:00"
+      ],
+      "active": true,
+      "pillCountCurrent": 55,
+      "pillCountRefillThreshold": 14,
+      "prescribedBy": "Dr. Evelyn Reed, MD",
+      "startDate": "2026-03-10",
+      "createdAt": "2026-11-26T15:40:30.057Z",
+      "updatedAt": "2026-11-26T15:40:30.057Z"
+    }
+  ],
+  "doseLogs": [
+    {
+      "id": "dose_med_lisinopril_2026-11-26_08:00",
+      "profileId": "profile_eleanor_vance_01",
+      "medicationId": "med_lisinopril",
+      "medicationName": "Lisinopril",
+      "dosage": "10 mg",
+      "scheduledTime": "08:00",
+      "scheduledDate": "2026-11-26",
+      "actualTime": "2026-11-26T08:05:00.000Z",
+      "status": "TAKEN",
+      "takenByMemberId": "member_eleanor",
+      "takenByRole": "ELDER",
+      "notes": "Taken with breakfast glass of water."
+    },
+    {
+      "id": "dose_med_metformin_2026-11-26_08:00",
+      "profileId": "profile_eleanor_vance_01",
+      "medicationId": "med_metformin",
+      "medicationName": "Metformin HCl",
+      "dosage": "500 mg",
+      "scheduledTime": "08:00",
+      "scheduledDate": "2026-11-26",
+      "actualTime": "2026-11-26T08:12:00.000Z",
+      "status": "TAKEN",
+      "takenByMemberId": "member_eleanor",
+      "takenByRole": "ELDER",
+      "notes": "Taken with toast and eggs."
+    },
+    {
+      "id": "dose_med_vit_d3_2026-11-26_13:00",
+      "profileId": "profile_eleanor_vance_01",
+      "medicationId": "med_vit_d3",
+      "medicationName": "Vitamin D3 (Cholecalciferol)",
+      "dosage": "1000 IU",
+      "scheduledTime": "13:00",
+      "scheduledDate": "2026-11-26",
+      "status": "PENDING"
+    },
+    {
+      "id": "dose_med_metformin_2026-11-26_20:00",
+      "profileId": "profile_eleanor_vance_01",
+      "medicationId": "med_metformin",
+      "medicationName": "Metformin HCl",
+      "dosage": "500 mg",
+      "scheduledTime": "20:00",
+      "scheduledDate": "2026-11-26",
+      "status": "PENDING"
+    },
+    {
+      "id": "dose_med_atorvastatin_2026-11-26_21:00",
+      "profileId": "profile_eleanor_vance_01",
+      "medicationId": "med_atorvastatin",
+      "medicationName": "Atorvastatin",
+      "dosage": "20 mg",
+      "scheduledTime": "21:00",
+      "scheduledDate": "2026-11-26",
+      "status": "PENDING"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt_cardio_checkup",
+      "profileId": "profile_eleanor_vance_01",
+      "doctorName": "Dr. Evelyn Reed, MD",
+      "specialty": "Cardiovascular Medicine",
+      "clinicName": "St. Jude Heart & Vascular Institute",
+      "address": "742 Evergreen Terrace, Suite 300, Medical Arts Pavilion",
+      "contactPhone": "+1 (555) 998-1122",
+      "appointmentDateTime": "2026-11-29T05:00:00.000Z",
+      "reasonForVisit": "6-Month Comprehensive Hypertension & ECG Follow-up. Review Lisinopril response.",
+      "accompaniedByMemberId": "member_sarah",
+      "accompaniedByName": "Sarah Vance (Daughter driving)",
+      "status": "UPCOMING",
+      "preVisitQuestions": [
+        "Should we adjust Lisinopril dosage if morning systolic pressure averages 128 mmHg?",
+        "Is it safe to continue Atorvastatin alongside new joint supplements for arthritis?",
+        "Could occasional mild lightheadedness upon standing be related to evening timing?"
+      ],
+      "doctorNotes": "Please bring recent 14-day home blood pressure log and current pill boxes.",
+      "remindersSent": {
+        "reminder24h": false,
+        "reminder2h": false
+      },
+      "createdAt": "2026-11-26T15:40:30.057Z",
+      "updatedAt": "2026-11-26T15:40:30.057Z"
+    },
+    {
+      "id": "apt_eye_exam",
+      "profileId": "profile_eleanor_vance_01",
+      "doctorName": "Dr. Julian Ward, OD",
+      "specialty": "Optometry & Diabetic Eye Health",
+      "clinicName": "Northwest Vision Specialists",
+      "address": "1200 Pine Street, Building B, Seattle, WA",
+      "contactPhone": "+1 (555) 443-8822",
+      "appointmentDateTime": "2026-12-05T08:30:00.000Z",
+      "reasonForVisit": "Annual Dilated Retinopathy Screening for Type 2 Diabetes management.",
+      "accompaniedByMemberId": "member_marcus",
+      "accompaniedByName": "Marcus Vance (Son)",
+      "status": "UPCOMING",
+      "preVisitQuestions": [
+        "Any signs of microvascular retinal changes related to blood sugar levels?",
+        "Do we need updated reading lens prescription for evening reading?"
+      ],
+      "doctorNotes": "Eyes will be dilated; patient will not be able to drive home. Companion required.",
+      "remindersSent": {
+        "reminder24h": false,
+        "reminder2h": false
+      },
+      "createdAt": "2026-11-26T15:40:30.057Z",
+      "updatedAt": "2026-11-26T15:40:30.057Z"
+    }
+  ],
+  "dispatchedEmails": [
+    {
+      "id": "email_1795708210722_644f",
+      "profileId": "circle_fe11e0db-b4cb-4fd3-b54e-2701b1e70e30",
+      "to": "test@gmail.com",
+      "toName": "Ujjwal",
+      "subject": "You joined Ujjwal’s care circle",
+      "htmlBody": "<p>Hello Ujjwal,</p><p>You joined Ujjwal’s care circle.</p><p>Sign in with Google using this email address to view notifications and add or modify the patient’s schedule.</p>",
+      "sentAt": "2026-11-26T15:50:10.722Z",
+      "triggerType": "MEMBER_INVITED",
+      "status": "SIMULATED"
+    },
+    {
+      "id": "email_seed_01",
+      "profileId": "profile_eleanor_vance_01",
+      "to": "sarah.vance@VitalCare.health",
+      "toName": "Sarah Vance",
+      "subject": "[VitalCare] Morning Medication Confirmed: Eleanor Vance took Lisinopril & Metformin",
+      "htmlBody": "\n          <div style=\"font-family: Arial, sans-serif; padding: 20px; color: #1e293b;\">\n            <h2 style=\"color: #0284c7;\">VitalCare Daily Adherence Update</h2>\n            <p>Good morning Sarah,</p>\n            <p>Your mother <strong>Eleanor Vance</strong> successfully logged her 08:00 AM medications on schedule:</p>\n            <ul>\n              <li><strong>Lisinopril 10 mg</strong> - Taken at 08:05 AM</li>\n              <li><strong>Metformin HCl 500 mg</strong> - Taken at 08:12 AM</li>\n            </ul>\n            <p>Her current adherence streak is <strong>14 consecutive days</strong>.</p>\n            <p style=\"color: #64748b; font-size: 13px;\">This automated alert was dispatched by VitalCare AI.</p>\n          </div>\n        ",
+      "sentAt": "2026-11-26T08:15:00.000Z",
+      "triggerType": "UPCOMING_DOSE",
+      "status": "SENT"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "audit_1795708210724_1lu4g",
+      "profileId": "circle_fe11e0db-b4cb-4fd3-b54e-2701b1e70e30",
+      "timestamp": "2026-11-26T15:50:10.724Z",
+      "actorName": "PRIMARY_CAREGIVER",
+      "actorRole": "PRIMARY_CAREGIVER",
+      "action": "EMAIL_DISPATCHED_MEMBER_INVITED",
+      "details": "Email \"You joined Ujjwal’s care circle\" for Ujjwal (test@gmail.com): SIMULATED."
+    },
+    {
+      "id": "audit_01",
+      "profileId": "profile_eleanor_vance_01",
+      "timestamp": "2026-11-26T08:05:00.000Z",
+      "actorName": "Eleanor Vance",
+      "actorRole": "ELDER",
+      "action": "DOSE_MARKED_TAKEN",
+      "details": "Marked Lisinopril 10mg as TAKEN on schedule."
+    },
+    {
+      "id": "audit_02",
+      "profileId": "profile_eleanor_vance_01",
+      "timestamp": "2026-11-26T08:12:00.000Z",
+      "actorName": "Eleanor Vance",
+      "actorRole": "ELDER",
+      "action": "DOSE_MARKED_TAKEN",
+      "details": "Marked Metformin HCl 500mg as TAKEN on schedule."
+    }
+  ]
+}
