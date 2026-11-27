@@ -10,6 +10,8 @@ interface AuraNavbarProps {
   onSelectCity: (cityKey: string) => void;
   availableCities: { key: string; city: string; aqi: number; severity: string }[];
   onOpenCopilot: () => void;
+  user?: any;
+  onOpenAuth?: () => void;
 }
 
 export const AuraNavbar: React.FC<AuraNavbarProps> = ({
@@ -17,7 +19,9 @@ export const AuraNavbar: React.FC<AuraNavbarProps> = ({
   selectedCity,
   onSelectCity,
   availableCities,
-  onOpenCopilot
+  onOpenCopilot,
+  user,
+  onOpenAuth
 }) => {
   return (
     <header className="sticky top-0 z-50 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md bg-white/80 dark:bg-slate-900/80">
@@ -69,6 +73,24 @@ export const AuraNavbar: React.FC<AuraNavbarProps> = ({
             >
               <MessageSquare className="w-4 h-4" />
               <span className="hidden md:inline">Aura Copilot</span>
+            </button>
+
+            {/* Firebase Community Account Trigger */}
+            <button
+              onClick={onOpenAuth}
+              className="flex items-center gap-2 p-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all"
+              title={user ? user.email : 'Sign In'}
+            >
+              {user?.photoURL ? (
+                <img src={user.photoURL} alt={user.displayName || 'User'} className="w-6 h-6 rounded-full" />
+              ) : (
+                <div className="w-6 h-6 rounded-full bg-teal-600 text-white flex items-center justify-center text-xs">
+                  {user ? (user.displayName || user.email || 'U')[0].toUpperCase() : 'G'}
+                </div>
+              )}
+              <span className="hidden sm:inline font-semibold">
+                {user ? (user.displayName?.split(' ')[0] || 'Account') : 'Sign In'}
+              </span>
             </button>
           </div>
         </div>

@@ -29,8 +29,19 @@ import {
   CommunityAirAlert
 } from '@/lib/types';
 
-export const UrbanAirDashboard: React.FC = () => {
-  const [selectedCity, setSelectedCity] = useState('delhi-ncr');
+interface UrbanAirDashboardProps {
+  selectedCity?: string;
+  onCityChange?: (cityKey: string) => void;
+}
+
+export const UrbanAirDashboard: React.FC<UrbanAirDashboardProps> = ({
+  selectedCity: parentSelectedCity,
+  onCityChange
+}) => {
+  const [internalCity, setInternalCity] = useState('delhi-ncr');
+  const selectedCity = parentSelectedCity || internalCity;
+  const setSelectedCity = onCityChange || setInternalCity;
+
   const [airData, setAirData] = useState<AirQualityReading | null>(null);
   const [availableCities, setAvailableCities] = useState<{ key: string; city: string; aqi: number; severity: string }[]>([]);
   const [lifestyle, setLifestyle] = useState<DailyRoutinePlan['lifestyleProfile']>('FAMILY_WITH_CHILDREN');
@@ -272,26 +283,16 @@ export const UrbanAirDashboard: React.FC = () => {
             </div>
           </div>
 
-          {/* City Switcher Controls */}
+          {/* Environmental Conditions Sub-bar */}
           <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-300">Monitored City:</span>
-              <select
-                value={selectedCity}
-                onChange={(e) => setSelectedCity(e.target.value)}
-                className="bg-black/40 border border-white/20 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-teal-400"
-              >
-                {availableCities.map(c => (
-                  <option key={c.key} value={c.key} className="bg-slate-900 text-white">
-                    {c.city} (AQI {c.aqi})
-                  </option>
-                ))}
-              </select>
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Monitored Ground Station Active: <strong className="text-white">{airData.city}</strong></span>
             </div>
-            <div className="flex items-center gap-3 text-xs text-slate-300">
-              <span className="flex items-center gap-1"><Droplets className="w-3.5 h-3.5 text-sky-400" /> Humidity: {airData.humidityPct}%</span>
+            <div className="flex items-center gap-4 text-xs text-slate-300">
+              <span className="flex items-center gap-1.5"><Droplets className="w-3.5 h-3.5 text-sky-400" /> Humidity: {airData.humidityPct}%</span>
               <span>•</span>
-              <span>Temp: {airData.temperatureC}°C</span>
+              <span className="flex items-center gap-1.5"><Sun className="w-3.5 h-3.5 text-amber-400" /> Surface Temp: {airData.temperatureC}°C</span>
             </div>
           </div>
         </div>

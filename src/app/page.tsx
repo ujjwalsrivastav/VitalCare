@@ -4,14 +4,26 @@ import React, { useState, useEffect } from 'react';
 import { AuraNavbar } from '@/components/AuraNavbar';
 import { UrbanAirDashboard } from '@/components/UrbanAirDashboard';
 import { AuraCopilotModal } from '@/components/AuraCopilotModal';
+import { FirebaseAuthModal } from '@/components/FirebaseAuthModal';
 import { AirQualityReading } from '@/lib/types';
 import { DEFAULT_CITY_AIR_READINGS } from '@/lib/services/air.service';
+import { auth } from '@/lib/firebase/config';
+import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 
 export default function HomePage() {
   const [selectedCity, setSelectedCity] = useState('delhi-ncr');
   const [airData, setAirData] = useState<AirQualityReading | null>(null);
   const [availableCities, setAvailableCities] = useState<{ key: string; city: string; aqi: number; severity: string }[]>([]);
   const [isCopilotOpen, setIsCopilotOpen] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<FirebaseUser | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user);
+    });
+    return () => unsubscribe();
+  }, []);
 
   useEffect(() => {
     async function loadAirData() {
@@ -45,11 +57,16 @@ export default function HomePage() {
           severity: DEFAULT_CITY_AIR_READINGS[k].severity
         }))}
         onOpenCopilot={() => setIsCopilotOpen(true)}
+        user={currentUser}
+        onOpenAuth={() => setIsAuthOpen(true)}
       />
 
       {/* Main Command Center */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <UrbanAirDashboard />
+        <UrbanAirDashboard
+          selectedCity={selectedCity}
+          onCityChange={setSelectedCity}
+        />
       </main>
 
       {/* Interactive Aura Copilot Modal */}
@@ -57,6 +74,13 @@ export default function HomePage() {
         isOpen={isCopilotOpen}
         onClose={() => setIsCopilotOpen(false)}
         city={airData?.city || 'Delhi-NCR'}
+      />
+
+      {/* Firebase Citizen Authentication Modal */}
+      <FirebaseAuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+        user={currentUser}
       />
 
       {/* Modern Footer */}
