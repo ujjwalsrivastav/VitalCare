@@ -1,26 +1,31 @@
-# Code Quality Guidelines — VitalCare AI
+# Code Quality & Engineering Standards — Aura Air
 
-## 1. Directory Structure & Architecture
-We maintain strict segregation of components, domain models, business logic services, typings, database persistence, and automated tests:
-*   `src/app/` — Next.js 14 App Router layout, page controllers, and RESTful API endpoints.
-*   `src/components/` — Modular, atomic React components (ElderMode, CaregiverDashboard, Accessible Modals, Navbar).
-*   `src/lib/types/` — Shared TypeScript domain models, interfaces, and enums.
-*   `src/lib/services/` — Business logic services (AuthService, MedicationService, AdherenceService, AppointmentService, EmailService, GeminiService).
-*   `src/lib/validations/` — Strict Zod input validation schemas for all API payloads.
-*   `src/lib/db/` — ACID-compliant persistent database service with atomic writes and in-memory caching.
-*   `src/lib/__tests__/` — Comprehensive Vitest automated test suites covering all critical logic, security, and accessibility.
+Aura Air adheres to industry engineering practices to ensure reliability, maintainability, type safety, and defensive resilience.
 
-## 2. Strict Compiler Options
-We enforce high compiler safety thresholds in `tsconfig.json`:
-*   `strict: true` — Full type strictness checking across all files.
-*   `noImplicitAny: true` — Prevents undeclared variables from falling back to `any`.
-*   `strictNullChecks: true` — Restricts unchecked null/undefined access.
-*   `noUnusedLocals: true` & `noUnusedParameters: true` — Prevents dead code and orphan variables.
-*   `noEmit: true` — Next.js compiler manages output artifacts without polluting source directories.
+---
 
-## 3. Linter Rules (Oxlint & ESLint)
-We integrate Oxlint (`.oxlintrc.json`) configured with modern rules targeting:
-*   React Hooks rule compliance (preventing missing dependencies and stale state closures).
-*   TypeScript strictness checks.
-*   Zero console leakage in production builds.
-*   Standard clean-code style verification.
+## 1. TypeScript & Type Safety
+* **Strict Type Checking**: Enforced with `noImplicitAny: true`, `strictNullChecks: true`, and complete type interfaces across all domain entities ([src/lib/types/index.ts](file:///src/lib/types/index.ts)).
+* **Single Source of Truth**: Data models for Air Quality Readings, Routine Time Blocks, Indoor Air Hacks, and Sustainable Alternatives are centralized and typed end-to-end between client and server.
+* **Zero Compilation Warnings**: All builds pass cleanly through `npx tsc --noEmit`.
+
+---
+
+## 2. Defensive AI Engineering
+* **Prompt Injection Mitigation**: All user inputs submitted to the Aura Copilot or Routine Planner are sanitized via character-sequence filters removing control codes (`\x00-\x1f\x7f`) and enforcing strict length limits.
+* **Deterministic Fallbacks**: Every AI call to Google Gemini has a fallback that ensures the user always receives scientifically valid smog advice and safety checklists even during network dropouts or API rate limiting.
+* **Strict JSON Parsing**: AI outputs are parsed defensively, stripping extraneous code fences (` ```json `) and validating object schemas before consumption by the UI.
+
+---
+
+## 3. Component Architecture & Separation of Concerns
+* **Modular UI Components**:
+  - `AuraNavbar.tsx`: Presentation and navigation state.
+  - `UrbanAirDashboard.tsx`: State management for city selection, tabs, routines, and impact counters.
+  - `AuraCopilotModal.tsx`: Isolated conversational dialog.
+* **Service Decoupling**: Atmospheric modeling, prompt generation, and caching are isolated inside `UrbanAirService` in [src/lib/services/air.service.ts](file:///src/lib/services/air.service.ts), decoupling business logic from Next.js route handlers.
+
+---
+
+## 4. Linting & Formatting
+* Oxlint and TypeScript configurations guarantee clean code structure, consistent naming conventions, and modern ES syntax throughout the repository.

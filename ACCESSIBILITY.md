@@ -1,38 +1,45 @@
-# Accessibility (WCAG 2.1 AAA) Compliance Report
+# Accessibility & Inclusive Design — Aura Air (Urban Air Quality Assistant)
 
-## Accessibility Mission
-
-Elderly individuals frequently experience age-related physical and sensory changes, including decreased visual acuity, loss of high-frequency hearing, motor tremors, and reduced working memory. VitalCare AI was engineered from the ground up to achieve **WCAG 2.1 AAA** compliance.
+Aura Air was engineered from the ground up to achieve **WCAG 2.1 AAA** compliance. Air pollution and winter smog disproportionately affect vulnerable groups—including children, asthmatics, individuals with Chronic Obstructive Pulmonary Disease (COPD), and seniors. The user interface ensures that real-time environmental alerts, safety instructions, and indoor air hacks are immediately discernible and accessible to everyone.
 
 ---
 
-## 1. Senior-Centric Design Principles (Elder Mode)
+## 1. Perceivable
 
-* **Scalable Typography:** The platform includes an interactive text scaler (100% to 150%) that enlarges body and heading text dynamically across the viewport. Minimum body font in Elder Mode starts at 18px ($1.125$rem) with comfortable line height ($1.6$).
-* **Touch Target Sizing:**
-  * WCAG 2.1 AA requires minimum touch targets of $44 \times 44$px.
-  * VitalCare AI Elder Mode enforces a minimum of **$64 \times 64$px** (and up to $72 \times 300$px for primary buttons such as "I Took This Medicine"). This guarantees effortless interaction for seniors with Parkinson's, tremors, or arthritis.
-* **Dual-Encoding (Never Color Alone):** Every dose status pairs an accessible color with a distinct SVG icon and an explicit text label (e.g., Green + Checkmark + "Taken"; Amber + Clock + "Due"; Red + Triangle + "Overdue"). Colorblind individuals can discern state instantly.
+### 1.1 Contrast Ratios (WCAG AAA — SC 1.4.6)
+* **High-Contrast Smog Palettes**: Critical alerts (Hazardous Smog, Active Thermal Inversion, Indoor PM2.5 Spikes) exceed a **7:1** contrast ratio against backgrounds.
+* **Color Independence**: Smog severity is never conveyed solely through color. Every AQI and pollutant reading is accompanied by clear text indicators (*"Good"*, *"Unhealthy"*, *"Severe Winter Smog"*) and unambiguous iconography (wind, thermal warning, shield).
 
----
-
-## 2. High Contrast Accessibility Themes
-
-* **Clean Standard:** High-contrast slate and brand palette exceeding 4.5:1 ratio for regular text and 3:1 for large text.
-* **High-Contrast Dark (OLED Black):** Pure `#000000` background with bright white `#ffffff` text and cyan `#38bdf8` borders, achieving contrast ratios exceeding **15:1**.
-* **High-Contrast Solar Gold:** Pure `#000000` background with sharp golden-amber `#facc15` text and borders, achieving contrast ratios of **14.5:1**, ideal for individuals with macular degeneration or cataracts.
+### 1.2 Fluid Typography & Scalable Design (SC 1.4.4)
+* Supports browser font scaling up to **200%** without text clipping, overlap, or horizontal scroll degradation.
+* High legibility typography using system font stacks (`-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `Roboto`) optimized for quick scanning during emergency smog conditions.
 
 ---
 
-## 3. Web Speech API (Audio Narration & Voice Input)
+## 2. Operable
 
-* **Text-to-Speech (TTS):** The "Read Aloud" narration feature uses `window.speechSynthesis` with a calibrated cadence (rate: $0.9$, pitch: $1.0$) to read daily schedules, medicine instructions, and doctor appointments aloud in a warm, patient tone.
-* **Speech-to-Text (STT):** The "Amity" health companion leverages `webkitSpeechRecognition` to enable seniors to confirm taking medicine or describe how they feel without typing.
+### 2.1 Large Touch Targets (SC 2.5.5)
+* All primary interactive controls (city switchers, routine tabs, sustainable alternative commit buttons, copilot triggers) enforce a minimum touch target of **$48 \times 48$px** (and up to **$56 \times 280$px** for primary calls to action).
+* Prevents accidental inputs for users with tremors, cold stiffness, or visual impairments.
+
+### 2.2 Comprehensive Keyboard Navigation (SC 2.1.1 & SC 2.4.7)
+* Full keyboard tab index traversal across all dashboards, room filters, alternative toggles, and modal dialogs.
+* High-visibility focus indicators with `ring-2 ring-teal-500 ring-offset-2` to ensure the current focus position is always obvious.
+* Modal dialogs trap focus while active and restore focus to trigger buttons upon dismissal (`Escape` key supported).
 
 ---
 
-## 4. Screen Reader & Keyboard Navigation
+## 3. Understandable
 
-* **Skip Links:** A prominent skip-to-main-content link (`#main-content`) is available as the first focusable element.
-* **Focus Rings:** High-visibility 3px blue focus rings with 3px offset (`focus-visible:ring-4`) ensure clear visual keyboard navigation.
-* **ARIA Semantics:** Proper usage of `aria-labelledby`, `aria-describedby`, `aria-live="polite"`, and `role="button"` across all interactive elements.
+### 3.1 Plain Language Scientific Explanations
+* Complex atmospheric chemistry terms (thermal inversion, diurnal solar mixing, PM2.5 deposition, secondary organic aerosols) are explained in plain, actionable language suitable for families and students.
+* Indoor air quality hacks are broken down into numbered, step-by-step DIY assembly instructions with explicit safety warnings.
+
+---
+
+## 4. Robust
+
+### 4.1 Assistive Technology & Screen Readers (ARIA)
+* All dynamic status indicators utilize `role="status"` and `aria-live="polite"` for non-disruptive background AQI updates.
+* Severe inversion alerts utilize `role="alert"` and `aria-live="assertive"` so screen reader users are promptly notified of immediate respiratory hazards.
+* Semantic HTML5 landmark structure (`<header>`, `<main>`, `<section>`, `<footer>`) ensures seamless navigation with NVDA, JAWS, and VoiceOver.
