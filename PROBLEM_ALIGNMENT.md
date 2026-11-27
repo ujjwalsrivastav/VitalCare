@@ -1,7 +1,21 @@
-# Problem Statement Alignment — VitalCare AI
+# Problem Statement Alignment — Urban Air Quality Assistant
 
 ## 1. Problem Definition
-Elderly individuals managing multiple chronic conditions struggle with complex medication routines, missed doses, and doctor consultations. At the same time, family members and caretakers need real-time, non-intrusive visibility into adherence while keeping the senior empowered and at the center of their own care decisions.
+Urban families and communities increasingly face severe winter smog episodes driven by atmospheric thermal inversions, vehicle exhaust, domestic heating, and industrial emissions. Navigating daily life during these periods is hazardous—especially for vulnerable family members like children and the elderly. Citizens frequently lack actionable, localized routines, practical low-cost indoor air protection hacks, and clear feedback on how their personal choices reduce community emissions.
+
+---
+
+## 2. Requirement-to-Feature Mapping Matrix
+
+| Requirement | Implementation in Aura Air | Source Code Location |
+| :--- | :--- | :--- |
+| **Winter Smog & Urban Air Pollution Navigation** | Real-time winter smog radar with AQI, $PM_{2.5}$, $PM_{10}$, $NO_2$, and thermal inversion risk detection. | [src/lib/services/air.service.ts](file:///src/lib/services/air.service.ts)<br>[UrbanAirDashboard.tsx](file:///src/components/UrbanAirDashboard.tsx) |
+| **Low-Emission Daily Routines** | Gemini AI synthesizes personalized 24-hour schedules tailored to lifestyle profiles (Family with kids, Commuter, WFH) with safe travel modes and ventilation windows. | [src/app/api/air/routine/route.ts](file:///src/app/api/air/routine/route.ts)<br>[UrbanAirDashboard.tsx](file:///src/components/UrbanAirDashboard.tsx) |
+| **Indoor Air Quality (IAQ) Hacks** | Room-by-room DIY guidance: Corsi-Rosenthal / Box-fan MERV-13 filters, wet-mopping vs dry vacuuming, kitchen back-burner extraction, and thermal window seals. | [src/app/api/air/iaq-hacks/route.ts](file:///src/app/api/air/iaq-hacks/route.ts) |
+| **Sustainable Alternatives & Direct Impact** | Direct quantitative impact engine computing immediate $CO_2$ (kg), $PM_{2.5}$ (g), and financial savings with scientific explanations. | [src/app/api/air/alternatives/route.ts](file:///src/app/api/air/alternatives/route.ts) |
+| **Community & Family Protection** | Hyperlocal smog watch board for neighborhood warnings, vulnerable family tracking, and clean transit pledges. | [UrbanAirDashboard.tsx](file:///src/components/UrbanAirDashboard.tsx) |
+| **GenAI Conversational Companion** | Aura Smog Copilot: Context-aware conversational AI providing immediate safety checklists for severe smog emergencies. | [src/app/api/air/copilot/route.ts](file:///src/app/api/air/copilot/route.ts) |
+
 
 ---
 

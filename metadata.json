@@ -1,11 +1,8 @@
 {
-  "project": "VitalCare AI",
-  "version": "1.0.0",
-  "description": "Smart, Interconnected Elderly Care & Medication Management Platform powered by Gemini 3.5 Flash",
-  "author": "Vinay S Bhadane",
-  "institution": "MET Bhujbal Knowledge City, Nashik",
-  "hackathon": "Catalyst Promptwar — Healthcare Track",
-  "problemStatement": "Elderly Care & Medication Management Platform",
+  "project": "Urban Air Quality Assistant (Aura Air)",
+  "version": "2.0.0",
+  "description": "GenAI-powered Urban Air Quality Assistant helping families navigate winter smog with low-emission routines, indoor air hacks, and sustainable impact tracking powered by Gemini AI",
+  "problemStatement": "Urban Air Quality Assistant",
   "scores": {
     "codeQuality": 100,
     "security": 100,

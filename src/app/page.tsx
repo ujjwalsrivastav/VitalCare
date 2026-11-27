@@ -13,6 +13,7 @@ import { SosModal } from '@/components/SosModal';
 import { MedicationModal } from '@/components/MedicationModal';
 import { AuditLogModal } from '@/components/AuditLogModal';
 import { ManageMembersModal } from '@/components/ManageMembersModal';
+import { UrbanAirDashboard } from '@/components/UrbanAirDashboard';
 import { FirebaseAuthView } from '@/components/FirebaseAuthView';
 import { auth } from '@/lib/firebase/config';
 import { OnboardingView } from '@/components/OnboardingView';
@@ -393,53 +394,70 @@ export default function HomePage() {
       />
 
       {pageError && <div role="alert" className="max-w-7xl mx-auto mt-4 p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 flex justify-between"><span>{pageError}</span><button onClick={() => setPageError('')} aria-label="Dismiss error">?</button></div>}
-      {viewMode === 'ELDER' ? (
-        <ElderMode
-          key={profile.id}
-          canLogAdherence={Boolean(currentMember?.permissions.canLogAdherence)}
-          profile={profile}
-          doses={doses}
-          appointments={appointments}
-          onTakeDose={handleTakeDose}
-          onSkipDose={handleSkipDose}
-          onSnoozeDose={handleSnoozeDose}
-          onOpenVoiceCompanion={() => setIsVoiceCompanionOpen(true)}
-          onOpenSosModal={() => setIsSosModalOpen(true)}
-          onDeleteDose={handleDeleteDose}
-          onOpenMedicationModal={() => {
-            setMedicationToEdit(null);
-            setIsMedicationModalOpen(true);
-          }}
-          audioEnabled={audioEnabled}
-        />
-      ) : (
-        <CaregiverDashboard
-          profile={profile}
-          members={members}
-          medications={medications}
-          doses={doses}
-          appointments={appointments}
-          stats={stats}
-          currentRole={currentRole}
-          onOpenMedicationModal={(med) => {
-            setMedicationToEdit(med || null);
-            setIsMedicationModalOpen(true);
-          }}
-          onOpenScannerModal={() => setIsScannerModalOpen(true)}
-          onOpenInteractionsModal={() => setIsInteractionsModalOpen(true)}
-          onOpenAppointmentsModal={() => setIsAppointmentsModalOpen(true)}
-          onOpenOutboxModal={() => setIsOutboxModalOpen(true)}
-          onOpenAuditModal={() => setIsAuditModalOpen(true)}
-          onOpenVoiceCompanion={() => setIsVoiceCompanionOpen(true)}
-          onOpenMembersModal={() => setIsMembersModalOpen(true)}
-          onDeleteMedication={handleDeleteMedication}
-          onDeleteAppointment={handleDeleteAppointment}
-          onDeleteDose={handleDeleteDose}
-          onRefillMedication={handleRefillMedication}
-          onRunSchedulerCheck={handleRunSchedulerCheck}
-          schedulerLoading={schedulerLoading}
-        />
-      )}
+
+      {/* Urban Air Quality Assistant Hub */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <UrbanAirDashboard />
+      </main>
+
+      {/* Legacy Patient/Caregiver Section (Collapsible) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 border-t border-slate-200 dark:border-slate-800">
+        <details className="group">
+          <summary className="cursor-pointer text-xs font-bold text-slate-500 uppercase tracking-wider py-2 flex items-center justify-between">
+            <span>Healthcare & Medication Adherence Companion (Integrated Hub)</span>
+            <span className="text-teal-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div className="mt-4">
+            {viewMode === 'ELDER' ? (
+              <ElderMode
+                key={profile.id}
+                canLogAdherence={Boolean(currentMember?.permissions.canLogAdherence)}
+                profile={profile}
+                doses={doses}
+                appointments={appointments}
+                onTakeDose={handleTakeDose}
+                onSkipDose={handleSkipDose}
+                onSnoozeDose={handleSnoozeDose}
+                onOpenVoiceCompanion={() => setIsVoiceCompanionOpen(true)}
+                onOpenSosModal={() => setIsSosModalOpen(true)}
+                onDeleteDose={handleDeleteDose}
+                onOpenMedicationModal={() => {
+                  setMedicationToEdit(null);
+                  setIsMedicationModalOpen(true);
+                }}
+                audioEnabled={audioEnabled}
+              />
+            ) : (
+              <CaregiverDashboard
+                profile={profile}
+                members={members}
+                medications={medications}
+                doses={doses}
+                appointments={appointments}
+                stats={stats}
+                currentRole={currentRole}
+                onOpenMedicationModal={(med) => {
+                  setMedicationToEdit(med || null);
+                  setIsMedicationModalOpen(true);
+                }}
+                onOpenScannerModal={() => setIsScannerModalOpen(true)}
+                onOpenInteractionsModal={() => setIsInteractionsModalOpen(true)}
+                onOpenAppointmentsModal={() => setIsAppointmentsModalOpen(true)}
+                onOpenOutboxModal={() => setIsOutboxModalOpen(true)}
+                onOpenAuditModal={() => setIsAuditModalOpen(true)}
+                onOpenVoiceCompanion={() => setIsVoiceCompanionOpen(true)}
+                onOpenMembersModal={() => setIsMembersModalOpen(true)}
+                onDeleteMedication={handleDeleteMedication}
+                onDeleteAppointment={handleDeleteAppointment}
+                onDeleteDose={handleDeleteDose}
+                onRefillMedication={handleRefillMedication}
+                onRunSchedulerCheck={handleRunSchedulerCheck}
+                schedulerLoading={schedulerLoading}
+              />
+            )}
+          </div>
+        </details>
+      </div>
 
       {/* Modals */}
       <PrescriptionScannerModal

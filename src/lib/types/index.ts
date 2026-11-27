@@ -171,3 +171,95 @@ export interface AdherenceStats {
   dosesMissedToday: number;
   currentStreakDays: number;
 }
+
+// ==========================================
+// URBAN AIR QUALITY ASSISTANT TYPES
+// ==========================================
+
+export type SmogSeverity = 'GOOD' | 'MODERATE' | 'UNHEALTHY_SENSITIVE' | 'UNHEALTHY' | 'VERY_UNHEALTHY' | 'HAZARDOUS' | 'SEVERE_WINTER_SMOG';
+
+export interface AirPollutantBreakdown {
+  pm25: number; // µg/m³
+  pm10: number; // µg/m³
+  no2: number;  // ppb
+  co: number;   // ppm
+  o3: number;   // ppb
+  so2?: number; // ppb
+}
+
+export interface AirQualityReading {
+  location: string;
+  city: string;
+  aqi: number;
+  severity: SmogSeverity;
+  primaryPollutant: string;
+  pollutants: AirPollutantBreakdown;
+  temperatureC: number;
+  humidityPct: number;
+  inversionRisk: boolean;
+  smogAdvisory: string;
+  timestamp: string;
+}
+
+export interface RoutineTimeBlock {
+  timeRange: string; // e.g. "07:00 - 09:00"
+  period: 'EARLY_MORNING' | 'COMMUTE_IN' | 'MID_DAY' | 'COMMUTE_OUT' | 'EVENING' | 'NIGHT';
+  activity: string;
+  smogRiskLevel: 'LOW' | 'MEDIUM' | 'HIGH' | 'EXTREME';
+  travelModeRecommendation: string; // e.g. "Electric metro instead of personal 2-wheeler"
+  ventilationStatus: 'SEAL_WINDOWS' | 'SHORT_PURGE' | 'AIR_CLEANER_MAX' | 'NORMAL';
+  outdoorMaskRequired: boolean;
+  emissionsAvoidedGramsCO2: number;
+  explanation: string;
+}
+
+export interface DailyRoutinePlan {
+  id: string;
+  date: string;
+  city: string;
+  lifestyleProfile: 'COMMUTER' | 'WORK_FROM_HOME' | 'FAMILY_WITH_CHILDREN' | 'SENIOR_HOUSEHOLD';
+  peakSmogHours: string[];
+  safeOutdoorWindows: string[];
+  blocks: RoutineTimeBlock[];
+  totalCO2SavedKg: number;
+  totalPM25AvoidedGrams: number;
+  keyInsights: string[];
+}
+
+export interface IndoorAirHack {
+  id: string;
+  title: string;
+  roomType: 'LIVING_ROOM' | 'BEDROOM' | 'KITCHEN' | 'STUDY_OFFICE' | 'WHOLE_HOME';
+  issueAddressed: string; // e.g. "Winter indoor heating particulate accumulation"
+  actionHack: string; // e.g. "DIY Box Fan + MERV-13 filter with damp towel pre-scrub"
+  budgetTier: 'FREE' | 'LOW_COST' | 'MEDIUM_INVESTMENT';
+  estimatedEffortMins: number;
+  expectedPMDropPct: number;
+  healthBenefit: string;
+  safetyCautions: string[];
+}
+
+export interface SustainableAlternative {
+  id: string;
+  category: 'TRANSPORT' | 'HEATING' | 'COOKING' | 'ENERGY' | 'WASTE';
+  traditionalHabit: string;
+  sustainableAlternative: string;
+  immediateCO2ReductionKg: number;
+  immediatePMReductionGrams: number;
+  financialSavingsUsd?: number;
+  healthImpactScore: number; // 1-100
+  geminiExplanation: string;
+}
+
+export interface CommunityAirAlert {
+  id: string;
+  neighborhood: string;
+  city: string;
+  alertType: 'INVERSION_WARNING' | 'SMOG_PEAK' | 'SAFE_WINDOW' | 'CLEAN_TRANSIT_RALLY';
+  severity: 'INFO' | 'WARNING' | 'EMERGENCY';
+  message: string;
+  timestamp: string;
+  author: string;
+  upvotes: number;
+}
+

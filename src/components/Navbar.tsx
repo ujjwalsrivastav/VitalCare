@@ -60,20 +60,20 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-20">
           {/* Logo & Platform Name */}
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-sky-400 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
-              <Heart className="w-7 h-7 fill-white" aria-hidden="true" />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-600 to-sky-400 flex items-center justify-center text-white shadow-md shadow-teal-500/20">
+              <Sparkles className="w-7 h-7 text-white" aria-hidden="true" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-                  VitalCare<span className="text-brand-600 dark:text-brand-400">.AI</span>
+                  Aura<span className="text-teal-600 dark:text-teal-400">.Air</span>
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 border border-sky-300">
-                  <Sparkles className="w-3 h-3 text-sky-600 dark:text-sky-400" /> Gemini 3.5 Flash
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-300">
+                  <Sparkles className="w-3 h-3 text-teal-600 dark:text-teal-400" /> Gemini AI
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                Elderly Care & Medication Management Platform
+                Urban Air Quality & Winter Smog Assistant
               </p>
             </div>
           </div>
